@@ -16,6 +16,7 @@ export default function RootLayout({ children }) {
         <AuthProvider>
           <div className="relative z-10 min-h-screen">{children}</div>
         </AuthProvider>
+        <footer className="site-credit">Developed by Andrew</footer>
       </body>
     </html>
   );

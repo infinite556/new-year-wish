@@ -26,9 +26,12 @@ function seededValue(index, attempt) {
 }
 
 function makeEnvelopeResources() {
-  const width = 0.13;
-  const height = 0.09;
-  const radius = 0.008;
+  // Wishes should be instantly recognizable instead of blending into tree
+  // decorations. Keep one generous, high-contrast envelope design for every
+  // 3D tree model.
+  const width = 0.22;
+  const height = 0.15;
+  const radius = 0.012;
   const shape = new THREE.Shape();
   shape.moveTo(-width / 2 + radius, -height / 2);
   shape.lineTo(width / 2 - radius, -height / 2);
@@ -59,37 +62,39 @@ function makeEnvelopeResources() {
 
   const materials = {
     body: new THREE.MeshStandardMaterial({
-      color: "#f2e3c6",
-      roughness: 0.76,
-      metalness: 0.02,
-      emissive: "#c99242",
-      emissiveIntensity: 0.055,
+      color: "#d3403f",
+      roughness: 0.48,
+      metalness: 0.12,
+      emissive: "#7d171d",
+      emissiveIntensity: 0.3,
     }),
     bodyHover: new THREE.MeshStandardMaterial({
-      color: "#fff2d6",
-      roughness: 0.68,
-      metalness: 0.02,
-      emissive: "#ffbf5b",
-      emissiveIntensity: 0.28,
+      color: "#ff705d",
+      roughness: 0.4,
+      metalness: 0.12,
+      emissive: "#e83d35",
+      emissiveIntensity: 0.55,
     }),
     flap: new THREE.MeshStandardMaterial({
-      color: "#e7d2ab",
-      roughness: 0.78,
-      metalness: 0.02,
+      color: "#f0bd55",
+      roughness: 0.38,
+      metalness: 0.48,
+      emissive: "#b8791b",
+      emissiveIntensity: 0.18,
     }),
     flapHover: new THREE.MeshStandardMaterial({
-      color: "#fff0d2",
-      roughness: 0.7,
-      metalness: 0.02,
-      emissive: "#ffbf5b",
-      emissiveIntensity: 0.12,
+      color: "#ffe097",
+      roughness: 0.32,
+      metalness: 0.5,
+      emissive: "#ffbe43",
+      emissiveIntensity: 0.35,
     }),
     seal: new THREE.MeshStandardMaterial({
-      color: "#9e2128",
-      roughness: 0.34,
-      metalness: 0.12,
-      emissive: "#701218",
-      emissiveIntensity: 0.16,
+      color: "#fff1b6",
+      roughness: 0.24,
+      metalness: 0.7,
+      emissive: "#f5b936",
+      emissiveIntensity: 0.45,
     }),
     string: new THREE.MeshStandardMaterial({
       color: "#d9b25f",
@@ -111,7 +116,7 @@ function makeEnvelopeResources() {
     stringGeometry: new THREE.CylinderGeometry(1, 1, 1, 5),
     hookGeometry: new THREE.TorusGeometry(0.006, 0.0016, 5, 12),
     sealGeometry: new THREE.SphereGeometry(1, 12, 8),
-    hitGeometry: new THREE.BoxGeometry(0.2, 0.17, 0.08),
+    hitGeometry: new THREE.BoxGeometry(0.31, 0.25, 0.1),
     materials,
   };
 }
@@ -448,18 +453,18 @@ function EnvelopeVisual({
           ref={registerVisual}
         >
           <mesh
-            position={[0, -0.028, 0]}
+            position={[0, -0.045, 0]}
             geometry={resources.stringGeometry}
             material={resources.materials.string}
-            scale={[0.002, hovered ? 0.047 : 0.055, 0.002]}
+            scale={[0.003, hovered ? 0.075 : 0.088, 0.003]}
           />
           <mesh
-            position={[0, -0.057, 0]}
+            position={[0, -0.09, 0]}
             geometry={resources.hookGeometry}
             material={resources.materials.string}
           />
           <mesh
-            position={[0, -0.1, 0]}
+            position={[0, -0.16, 0]}
             geometry={resources.bodyGeometry}
             material={hovered ? resources.materials.bodyHover : resources.materials.body}
             castShadow={false}
@@ -467,7 +472,7 @@ function EnvelopeVisual({
           />
           <group
             ref={registerFlap}
-            position={[0, -0.055, 0.008]}
+            position={[0, -0.086, 0.01]}
           >
             <mesh
               geometry={resources.flapGeometry}
@@ -477,14 +482,14 @@ function EnvelopeVisual({
             />
           </group>
           <mesh
-            position={[0, -0.1, 0.009]}
-            scale={[0.012, 0.007, 0.0035]}
+            position={[0, -0.16, 0.012]}
+            scale={[0.019, 0.011, 0.0045]}
             geometry={resources.sealGeometry}
             material={resources.materials.seal}
           />
           {interactive && (
             <mesh
-              position={[0, -0.1, 0.002]}
+              position={[0, -0.16, 0.002]}
               geometry={resources.hitGeometry}
               material={resources.materials.hit}
               onClick={handleClick}
@@ -538,8 +543,8 @@ function InstancedEnvelopes({
   const treeLinearMatrix = useMemo(() => new THREE.Matrix3(), []);
   const inverseParentLinearMatrix = useMemo(() => new THREE.Matrix3(), []);
   const tempParentOffset = useMemo(() => new THREE.Vector3(), []);
-  const neutralColor = useMemo(() => new THREE.Color("#f2e3c6"), []);
-  const hoverColor = useMemo(() => new THREE.Color("#fff3d5"), []);
+  const neutralColor = useMemo(() => new THREE.Color("#d3403f"), []);
+  const hoverColor = useMemo(() => new THREE.Color("#ff705d"), []);
   const instanceRefs = useMemo(
     () =>
       interactive
@@ -657,13 +662,13 @@ function InstancedEnvelopes({
       tempScale.setScalar(scale);
       anchorMatrix.compose(tempPosition, tempQuaternion, tempScale);
 
-      writePart(bodyRef, instanceIndex, 0, -0.1, 0, 1, 1, 1, 0, 0, 0);
+      writePart(bodyRef, instanceIndex, 0, -0.16, 0, 1, 1, 1, 0, 0, 0);
       writePart(
         flapRef,
         instanceIndex,
         0,
-        -0.055,
-        0.008,
+        -0.086,
+        0.01,
         1,
         1,
         1,
@@ -675,11 +680,11 @@ function InstancedEnvelopes({
         sealRef,
         instanceIndex,
         0,
-        -0.1,
-        0.009,
+        -0.16,
         0.012,
-        0.007,
-        0.0035,
+        0.019,
+        0.011,
+        0.0045,
         0,
         0,
         0,
@@ -688,18 +693,18 @@ function InstancedEnvelopes({
         stringRef,
         instanceIndex,
         0,
-        -0.028,
+        -0.045,
         0,
-        0.002,
-        hovered ? 0.047 : 0.055,
-        0.002,
+        0.003,
+        hovered ? 0.075 : 0.088,
+        0.003,
         0,
         0,
         0,
       );
-      writePart(hookRef, instanceIndex, 0, -0.057, 0, 1, 1, 1, 0, 0, 0);
+      writePart(hookRef, instanceIndex, 0, -0.09, 0, 1, 1, 1, 0, 0, 0);
       if (interactive) {
-        writePart(hitRef, instanceIndex, 0, -0.1, 0.002, 1, 1, 1, 0, 0, 0);
+        writePart(hitRef, instanceIndex, 0, -0.16, 0.002, 1, 1, 1, 0, 0, 0);
       }
       bodyRef.current.setColorAt(instanceIndex, hovered ? hoverColor : neutralColor);
     });
