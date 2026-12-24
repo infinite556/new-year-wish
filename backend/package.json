@@ -1,0 +1,31 @@
+{
+  "name": "final_porject",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "email:test": "node scripts/testEmail.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@auth/mongodb-adapter": "^3.11.3",
+    "@aws-sdk/client-s3": "^3.1167.0",
+    "@aws-sdk/s3-request-presigner": "^3.1167.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.11.4",
+    "node": "^26.12.1",
+    "nodemailer": "^10.3.1",
+    "nodemon": "^3.1.14",
+    "validator": "^13.15.35",
+    "zod": "^4.6.7"
+  }
+}
