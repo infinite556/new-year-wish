@@ -306,6 +306,69 @@
   white-space: nowrap;
 }
 
+.tree-experience .message-card {
+  max-width: min(92vw, 560px);
+  padding: clamp(26px, 6vw, 44px);
+  border: 1px solid rgba(14, 116, 144, 0.16);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 235, 180, 0.72), transparent 31%),
+    linear-gradient(145deg, #fffdf8, #f0f9ff);
+}
+
+.tree-experience .message-card .falling-envelope {
+  display: grid;
+  width: 76px;
+  height: 58px;
+  place-items: center;
+  margin: 0 auto 20px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #d79a57, #9f4c3f);
+  box-shadow: 0 12px 28px rgba(87, 45, 36, 0.24);
+  color: #fff8dd;
+  font-size: 34px;
+}
+
+.tree-experience .message-card h2 {
+  max-width: 22ch;
+  margin: 10px auto 16px;
+  color: #123947;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 5vw, 38px);
+  line-height: 1.22;
+  text-align: center;
+}
+
+.tree-experience .message-card > p:not(.eyebrow) {
+  max-width: 42ch;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.tree-experience .message-sender {
+  color: #0c4a6e !important;
+  font-size: 15px;
+}
+
+.tree-experience .message-nav {
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.tree-experience .message-nav button {
+  min-width: 110px;
+  border: 1px solid rgba(12, 74, 110, 0.2);
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #0c4a6e;
+  font-weight: 800;
+}
+
+.tree-experience .message-nav button:hover {
+  background: #e0f2fe;
+}
+
 .tree-envelope-sr-list {
   position: absolute;
   width: 1px;
@@ -466,4 +529,88 @@
     display: none;
   }
 
+}
+
+@media (max-width: 640px) {
+  .tree-experience .tree-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 18px;
+  }
+
+  .tree-header-actions {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .tree-sound-toggle {
+    min-height: 38px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .tree-experience .tree-hero {
+    gap: 18px;
+    padding: 4px 14px 24px;
+  }
+
+  .tree-experience .tree-copy h1 {
+    font-size: clamp(42px, 14vw, 56px);
+    line-height: 0.92;
+  }
+
+  .tree-experience .tree-copy > p:not(.eyebrow) {
+    font-size: 15px;
+  }
+
+  .tree-share-actions {
+    justify-content: center;
+    gap: 9px;
+  }
+
+  .tree-experience .tree-shell {
+    height: min(58svh, 490px);
+    min-height: 360px;
+    border-radius: 19px;
+  }
+
+  .tree-canvas-loading,
+  .tree-fallback {
+    min-height: 360px;
+    padding: 16px;
+  }
+
+  .tree-model-loading {
+    min-width: 0;
+    max-width: calc(100vw - 70px);
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .tree-controls-bar {
+    bottom: 9px;
+  }
+
+  .tree-experience .modal-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .tree-experience .wish-modal {
+    width: 100%;
+    max-height: 88svh;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .tree-experience .message-card .countdown {
+    justify-content: center;
+  }
+
+  .tree-experience .message-card .countdown span {
+    min-width: 45px;
+  }
 }

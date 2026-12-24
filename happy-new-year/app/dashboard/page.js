@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import TreeExperience from "../__components/TreeExperience";
 import LoginCTA from "../__components/auth/LoginCTA";
+import { useAuth } from "../__components/auth/AuthProvider";
 
 const readApiResponse = async (response) => {
   let result;
@@ -40,6 +41,7 @@ function DashboardState({ title, children }) {
 
 export default function DashboardPage() {
   const router = useRouter();
+  const { status: authStatus } = useAuth();
   const [state, setState] = useState({ loading: true });
 
   const load = useCallback(async () => {
@@ -125,9 +127,10 @@ export default function DashboardPage() {
   }, []);
 
   useEffect(() => {
+    if (authStatus === "loading") return undefined;
     const timer = window.setTimeout(() => void load(), 0);
     return () => window.clearTimeout(timer);
-  }, [load]);
+  }, [authStatus, load]);
 
   useEffect(() => {
     if (state.needsTree) router.replace("/tree/new");

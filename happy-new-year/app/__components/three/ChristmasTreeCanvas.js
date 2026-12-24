@@ -111,6 +111,20 @@ function TreeModelLoading() {
   );
 }
 
+function InstantTreePlaceholder({ count, onEnvelope, disabled, interactive }) {
+  return (
+    <>
+      <BotanicalChristmasTree
+        count={count}
+        onEnvelope={onEnvelope}
+        disabled={disabled}
+        interactive={interactive}
+      />
+      <TreeModelLoading />
+    </>
+  );
+}
+
 function WebGLFallback({
   count,
   onEnvelope,
@@ -279,7 +293,16 @@ export default function ChristmasTreeCanvas({
         >
           <ResponsiveFixedCamera />
           <WinterRoomEnvironment />
-          <Suspense fallback={<TreeModelLoading />}>
+          <Suspense
+            fallback={
+              <InstantTreePlaceholder
+                count={count}
+                onEnvelope={onEnvelope}
+                disabled={disabled}
+                interactive={interactive}
+              />
+            }
+          >
             <TreeModelErrorBoundary
               key={`${activeModelUrl}:${modelRetry}`}
               onError={handleModelError}

@@ -1,10 +1,11 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+  const retriedGuestSession = useRef(false);
   const [auth, setAuth] = useState({
     status: "loading",
     user: null,
@@ -46,8 +47,19 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    void refresh();
+    const timer = window.setTimeout(() => void refresh(), 0);
+    return () => window.clearTimeout(timer);
   }, [refresh]);
+
+  // A cookie written by a server action can become visible just after the
+  // first hydration request. Rechecking once prevents a fresh login from
+  // briefly being treated as a guest until the user reloads the page.
+  useEffect(() => {
+    if (auth.status !== "guest" || retriedGuestSession.current) return undefined;
+    retriedGuestSession.current = true;
+    const timer = window.setTimeout(() => void refresh(), 350);
+    return () => window.clearTimeout(timer);
+  }, [auth.status, refresh]);
 
   return (
     <AuthContext.Provider value={{ ...auth, refresh, markGuest }}>

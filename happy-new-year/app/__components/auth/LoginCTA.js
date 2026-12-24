@@ -1,19 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function LoginCTA({
   redirectPath = "/tree",
   title = "Sign in to create your tree",
 }) {
-  const [language, setLanguage] = useState("en");
+  const [language] = useState(() =>
+    typeof navigator !== "undefined" && navigator.language.toLowerCase().startsWith("ar")
+      ? "ar"
+      : "en",
+  );
   const href = `/login?redirect=${encodeURIComponent(redirectPath)}`;
-
-  useEffect(() => {
-    const locale = navigator.language.toLowerCase();
-    if (locale.startsWith("ar")) setLanguage("ar");
-  }, []);
 
   return (
     <Link
