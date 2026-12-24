@@ -1,0 +1,469 @@
+.tree-experience {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #0f172a;
+  background: transparent;
+}
+
+.tree-experience::before {
+  display: none;
+}
+
+.tree-experience .tree-header {
+  max-width: 1380px;
+  padding: 20px clamp(18px, 4vw, 52px);
+  color: #475569;
+}
+
+.tree-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.tree-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(14, 116, 144, 0.2);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #0c4a6e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tree-sound-toggle:hover {
+  border-color: rgba(14, 116, 144, 0.45);
+  background: #fff;
+}
+
+.tree-sound-toggle:focus-visible,
+.tree-create-link:focus-visible {
+  outline: 3px solid rgba(14, 116, 144, 0.4);
+  outline-offset: 3px;
+}
+
+.tree-sound-error {
+  color: #b42318;
+  font-size: 12px;
+}
+
+.tree-experience .brand {
+  color: #0f172a;
+}
+
+.tree-experience .brand span,
+.tree-experience .tree-header strong,
+.tree-experience .tree-copy .eyebrow,
+.tree-experience .tree-copy h1 em,
+.tree-experience .share-link {
+  color: #075985;
+}
+
+.tree-experience .tree-hero {
+  max-width: 1380px;
+  grid-template-columns: minmax(290px, 390px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  padding: 8px clamp(18px, 4vw, 52px) 44px;
+}
+
+.tree-experience .tree-copy {
+  max-width: 420px;
+}
+
+.tree-experience .tree-copy > p:not(.eyebrow) {
+  color: #475569;
+}
+
+.tree-experience .lock-copy {
+  color: #075985 !important;
+}
+
+.tree-experience .festive-button {
+  background: #0c4a6e;
+  box-shadow: 0 12px 28px rgba(12, 74, 110, 0.22);
+}
+
+.tree-experience .festive-button:hover {
+  background: #075985;
+}
+
+.tree-create-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid rgba(12, 74, 110, 0.25);
+  border-radius: 999px;
+  padding: 10px 18px;
+  color: #0c4a6e;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tree-create-link:hover {
+  border-color: #075985;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.tree-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.tree-share-actions .share-link {
+  margin-top: 0;
+}
+
+.tree-copy-link {
+  min-height: 40px;
+  border: 1px solid rgba(12, 74, 110, 0.25);
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #0c4a6e;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tree-copy-link:hover:not(:disabled) {
+  border-color: #075985;
+  background: #fff;
+}
+
+.tree-copy-link:focus-visible {
+  outline: 3px solid rgba(14, 116, 144, 0.4);
+  outline-offset: 3px;
+}
+
+.tree-copy-link:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.tree-copy-status {
+  width: 100%;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.tree-experience .countdown span {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(14, 116, 144, 0.2);
+}
+
+.tree-experience .countdown small {
+  color: #475569;
+}
+
+.tree-experience .tree-shell {
+  position: relative;
+  width: 100%;
+  height: clamp(520px, 78vh, 800px);
+  min-height: 520px;
+  display: block;
+  border-radius: 32px;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(232, 244, 255, 0.34) 68%,
+    rgba(220, 238, 255, 0.18) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 24px 60px rgba(12, 74, 110, 0.1);
+}
+
+.tree-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tree-canvas-wrap-readonly {
+  touch-action: auto;
+}
+
+.tree-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+.tree-controls-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 6;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 28px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(14, 116, 144, 0.16);
+  box-shadow: 0 8px 24px rgba(12, 74, 110, 0.12);
+  color: #334155;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tree-controls-hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #475569;
+}
+
+.tree-model-credit,
+.tree-model-fallback-notice {
+  position: absolute;
+  z-index: 6;
+  margin: 0;
+  padding: 5px 9px;
+  border: 1px solid rgba(14, 116, 144, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #334155;
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.tree-model-credit {
+  top: 12px;
+  right: 12px;
+  text-decoration: none;
+}
+
+.tree-model-credit a {
+  color: #075985;
+  text-decoration: none;
+}
+
+.tree-model-credit a:hover,
+.tree-model-credit a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tree-model-fallback-notice {
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  border-color: rgba(180, 83, 9, 0.2);
+  color: #92400e;
+}
+
+.tree-model-fallback-notice button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: #92400e;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tree-model-loading {
+  min-width: 190px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 28px rgba(12, 74, 110, 0.14);
+  color: #0c4a6e;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tree-envelope-sr-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tree-envelope-sr-list button:focus-visible {
+  position: fixed;
+  z-index: 20;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 10px 14px;
+  clip: auto;
+  clip-path: none;
+  border: 1px solid #0c4a6e;
+  border-radius: 8px;
+  background: #fff;
+  color: #0c4a6e;
+  font: inherit;
+}
+
+.tree-canvas-loading,
+.tree-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: #0f172a;
+  background: transparent;
+}
+
+.tree-loading-emblem {
+  font-size: 40px;
+  color: #075985;
+  animation: star-pulse 2s ease-in-out infinite;
+}
+
+.tree-fallback-card {
+  max-width: 440px;
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 50px rgba(12, 74, 110, 0.12);
+}
+
+.tree-fallback-star {
+  display: inline-block;
+  font-size: 36px;
+  color: #075985;
+  margin-bottom: 10px;
+}
+
+.tree-fallback-card h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #0f172a;
+}
+
+.tree-fallback-card p {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tree-fallback-envelopes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tree-fallback-envelope {
+  border: 1px solid rgba(14, 116, 144, 0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #ffffff;
+  color: #0c4a6e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tree-experience .empty-tree {
+  color: #334155;
+  background: rgba(255, 255, 255, 0.7);
+  border-top-color: rgba(14, 116, 144, 0.16);
+}
+
+.tree-experience .empty-tree b {
+  color: #0369a1;
+}
+
+.tree-experience .empty-tree p {
+  color: #475569;
+}
+
+.tree-loading {
+  color: #0f172a;
+  background: transparent;
+}
+
+.tree-loading a {
+  color: #075985;
+}
+
+@media (max-width: 960px) {
+  .tree-header-actions {
+    gap: 10px;
+  }
+
+  .tree-sound-error {
+    display: none;
+  }
+
+  .tree-experience .tree-hero {
+    grid-template-columns: 1fr;
+    padding-top: 8px;
+    padding-bottom: 32px;
+    gap: 22px;
+  }
+
+  .tree-experience .tree-copy {
+    margin: auto;
+    text-align: center;
+    max-width: 520px;
+  }
+
+  .tree-experience .countdown {
+    justify-content: center;
+  }
+
+  .tree-experience .tree-shell {
+    height: clamp(440px, 64vh, 580px);
+    min-height: 440px;
+    margin-top: 0;
+    border-radius: 24px;
+  }
+
+  .tree-controls-bar {
+    bottom: 12px;
+    padding: 6px 12px 6px 6px;
+  }
+
+  .tree-controls-hint {
+    display: none;
+  }
+
+}
